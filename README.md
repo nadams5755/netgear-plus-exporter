@@ -119,8 +119,8 @@ $ curl 'http://localhost:9493/probe?target=192.168.1.5&module=default'
 ```yaml
 scrape_configs:
   - job_name: netgear_plus
-    scrape_interval: 30s
-    scrape_timeout: 30s        # see "Slow switches" below -- raise if needed
+    scrape_interval: 60s
+    scrape_timeout: 45s        # see "Slow switches" below -- raise if needed
     metrics_path: /probe
     static_configs:
       # Switches using the 'default' module's password.
@@ -220,6 +220,6 @@ $ sudo systemctl enable --now netgear-plus-exporter
 
 Not a wealth of information from the switches but I put together a Grafana dashboard.
 
-![Dashboard1](https://github.com/nadams5755/netgear-plus-exporter/blob/main/dashboards/Screenshot%202026-08-25%20at%2021.10.29.png?raw=true)
+![Dashboard1](https://github.com/nadams5755/netgear-plus-exporter/blob/main/dashboards/dashboard-ss-top.png?raw=true)
 
-![Dashboard2](https://github.com/nadams5755/netgear-plus-exporter/blob/main/dashboards/Screenshot%202026-08-25%20at%2021.10.55.png?raw=true)
+![Dashboard2](https://github.com/nadams5755/netgear-plus-exporter/blob/main/dashboards/dashboard-ss-bottom.png?raw=true)

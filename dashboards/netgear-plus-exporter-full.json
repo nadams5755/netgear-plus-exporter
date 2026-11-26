@@ -1,4 +1,53 @@
 {
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "Prometheus",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "__elements": {},
+  "__requires": [
+    {
+      "type": "panel",
+      "id": "gauge",
+      "name": "Gauge",
+      "version": ""
+    },
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "12.4.5"
+    },
+    {
+      "type": "datasource",
+      "id": "prometheus",
+      "name": "Prometheus",
+      "version": "1.0.0"
+    },
+    {
+      "type": "panel",
+      "id": "table",
+      "name": "Table",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "text",
+      "name": "Text",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    }
+  ],
   "annotations": {
     "list": [
       {
@@ -41,13 +90,9 @@
       "type": "row"
     },
     {
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
       "gridPos": {
         "h": 6,
-        "w": 24,
+        "w": 7,
         "x": 0,
         "y": 1
       },
@@ -62,8 +107,392 @@
         "mode": "markdown"
       },
       "pluginVersion": "12.4.5",
-      "title": "",
       "type": "text"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "fieldMinMax": false,
+          "mappings": [
+            {
+              "options": {
+                "$maxpoe": {
+                  "index": 0,
+                  "text": "maxpoe"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 5,
+        "x": 7,
+        "y": 1
+      },
+      "id": 293,
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "pluginVersion": "12.4.5",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "expr": "sum(netgear_plus_port_poe_power_watts{instance=\"$instance\",job=\"$job\"})",
+          "instant": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Chassis POE Utilization",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "description": "${__description.name}",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Link Speed"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "Mbits"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "semi-dark-red",
+                      "value": 0
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 10
+                    },
+                    {
+                      "color": "super-light-green",
+                      "value": 100
+                    },
+                    {
+                      "color": "green",
+                      "value": 1000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "POE Watts"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "watt"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "transparent",
+                      "value": 0
+                    },
+                    {
+                      "color": "green",
+                      "value": 0.1
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 15
+                    },
+                    {
+                      "color": "red",
+                      "value": 30
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Port"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 50
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 24,
+        "x": 0,
+        "y": 7
+      },
+      "id": 292,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": false,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Port"
+          }
+        ]
+      },
+      "pluginVersion": "12.4.5",
+      "repeat": "switchports",
+      "repeatDirection": "h",
+      "targets": [
+        {
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "netgear_plus_port_link_up{instance=\"$instance\",job=\"$job\",port=\"$switchports\"}",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          }
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "netgear_plus_port_poe_status{instance=\"$instance\",job=\"$job\",port=\"$switchports\"}",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "netgear_plus_port_link_speed_mbps{instance=\"$instance\",job=\"$job\",port=\"$switchports\"}",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "netgear_plus_port_poe_power_watts{instance=\"$instance\",job=\"$job\",port=\"$switchports\"}",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "netgear_plus_port_info{instance=\"$instance\",job=\"$job\",port=\"$switchports\"}",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "E"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "port",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "byVariable": false,
+            "include": {
+              "names": [
+                "port",
+                "Value #A",
+                "Value #B",
+                "Value #C",
+                "Value #D",
+                "description"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Value #A": true,
+              "Value #B": true,
+              "description": true
+            },
+            "includeByName": {},
+            "indexByName": {
+              "Value #A": 1,
+              "Value #B": 3,
+              "Value #C": 2,
+              "Value #D": 4,
+              "port": 0
+            },
+            "renameByName": {
+              "Value #A": "Link Status",
+              "Value #B": "POE Status",
+              "Value #C": "Link Speed",
+              "Value #D": "POE Watts",
+              "Value #E": "",
+              "description": "Port Descr",
+              "port": "Port"
+            }
+          }
+        },
+        {
+          "filter": {
+            "id": "byRefId",
+            "options": "/^(?:E)$/"
+          },
+          "id": "labelsToFields",
+          "options": {}
+        }
+      ],
+      "type": "table"
     },
     {
       "collapsed": false,
@@ -71,7 +500,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 7
+        "y": 11
       },
       "id": 272,
       "panels": [],
@@ -81,7 +510,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "1B4nxySMk"
+        "uid": "${DS_PROMETHEUS}"
       },
       "description": "Basic network info per interface",
       "fieldConfig": {
@@ -159,7 +588,7 @@
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 8
+        "y": 12
       },
       "id": 74,
       "options": {
@@ -181,7 +610,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "1B4nxySMk"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "irate(netgear_plus_port_receive_bytes_total{instance=\"$instance\",job=\"$job\"}[5m])*8.192",
@@ -196,7 +625,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "1B4nxySMk"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "irate(netgear_plus_port_transmit_bytes_total{instance=\"$instance\",job=\"$job\"}[5m])*8.192",
@@ -215,8 +644,9 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "1B4nxySMk"
+        "uid": "${DS_PROMETHEUS}"
       },
+      "description": "scrape interval = 1min, so packets per minute.  rate over 5min, multiplied by 300 to convert to seconds.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -270,7 +700,8 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "unit": "pps"
         },
         "overrides": []
       },
@@ -278,9 +709,10 @@
         "h": 10,
         "w": 12,
         "x": 0,
-        "y": 18
+        "y": 22
       },
       "id": 142,
+      "interval": "2m",
       "options": {
         "alertThreshold": true,
         "legend": {
@@ -300,10 +732,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "1B4nxySMk"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "irate(netgear_plus_port_crc_errors_total{instance=\"$instance\",job=\"$job\"}[5m])",
+          "expr": "increase(netgear_plus_port_crc_errors_total{instance=\"$instance\",job=\"$job\"}[$__rate_interval]) > 0",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 2,
@@ -313,13 +745,13 @@
           "step": 4
         }
       ],
-      "title": "Network Traffic CRC Errors",
+      "title": "Network Traffic CRC Error Rate",
       "type": "timeseries"
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "1B4nxySMk"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -357,7 +789,7 @@
               "mode": "normal"
             },
             "thresholdsStyle": {
-              "mode": "off"
+              "mode": "dashed"
             }
           },
           "links": [],
@@ -371,7 +803,7 @@
               },
               {
                 "color": "red",
-                "value": 80
+                "value": 231
               }
             ]
           },
@@ -383,7 +815,7 @@
         "h": 10,
         "w": 12,
         "x": 12,
-        "y": 18
+        "y": 22
       },
       "id": 288,
       "options": {
@@ -405,7 +837,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "1B4nxySMk"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
           "expr": "netgear_plus_port_poe_power_watts{instance=\"$instance\",job=\"$job\"} > 0",
@@ -427,14 +859,14 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 28
+        "y": 32
       },
       "id": 279,
       "panels": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "1B4nxySMk"
+            "uid": "${DS_PROMETHEUS}"
           },
           "fieldConfig": {
             "defaults": {
@@ -497,7 +929,7 @@
             "h": 10,
             "w": 12,
             "x": 0,
-            "y": 29
+            "y": 220
           },
           "id": 40,
           "options": {
@@ -519,7 +951,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "1B4nxySMk"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "netgear_plus_probe_duration_seconds{job=\"$job\",instance=\"$instance\"}",
@@ -538,7 +970,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "1B4nxySMk"
+            "uid": "${DS_PROMETHEUS}"
           },
           "fieldConfig": {
             "defaults": {
@@ -601,7 +1033,7 @@
             "h": 10,
             "w": 12,
             "x": 12,
-            "y": 29
+            "y": 220
           },
           "id": 157,
           "options": {
@@ -623,7 +1055,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "1B4nxySMk"
+                "uid": "${DS_PROMETHEUS}"
               },
               "editorMode": "code",
               "expr": "netgear_plus_up{job=\"$job\",instance=\"$instance\"}",
@@ -651,10 +1083,7 @@
   "templating": {
     "list": [
       {
-        "current": {
-          "text": "default",
-          "value": "default"
-        },
+        "current": {},
         "hide": 2,
         "includeAll": false,
         "label": "datasource",
@@ -666,10 +1095,7 @@
         "type": "datasource"
       },
       {
-        "current": {
-          "text": "netgear_plus",
-          "value": "netgear_plus"
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
           "uid": "${DS_PROMETHEUS}"
@@ -692,10 +1118,7 @@
         "type": "query"
       },
       {
-        "current": {
-          "text": "redacted",
-          "value": "redacted"
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
           "uid": "${DS_PROMETHEUS}"
@@ -718,13 +1141,10 @@
       },
       {
         "allowCustomValue": false,
-        "current": {
-          "text": "V2.0.0.11",
-          "value": "V2.0.0.11"
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "1B4nxySMk"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(netgear_plus_switch_info{job=\"$job\", instance=\"$instance\"},firmware)",
         "hide": 2,
@@ -743,13 +1163,10 @@
       },
       {
         "allowCustomValue": false,
-        "current": {
-          "text": "redacted",
-          "value": "redacted"
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "1B4nxySMk"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(netgear_plus_switch_info{job=\"$job\", instance=\"$instance\"},serial_number)",
         "hide": 2,
@@ -768,13 +1185,10 @@
       },
       {
         "allowCustomValue": false,
-        "current": {
-          "text": "GS308EP",
-          "value": "GS308EP"
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "1B4nxySMk"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(netgear_plus_switch_info{job=\"$job\", instance=\"$instance\"},name)",
         "description": "",
@@ -794,13 +1208,10 @@
       },
       {
         "allowCustomValue": false,
-        "current": {
-          "text": "unknown",
-          "value": "unknown"
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "1B4nxySMk"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(netgear_plus_switch_info{job=\"$job\", instance=\"$instance\"},bootloader)",
         "description": "",
@@ -820,13 +1231,10 @@
       },
       {
         "allowCustomValue": false,
-        "current": {
-          "text": "GS308EP",
-          "value": "GS308EP"
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "1B4nxySMk"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(netgear_plus_switch_info{job=\"$job\", instance=\"$instance\"},model)",
         "description": "",
@@ -846,13 +1254,10 @@
       },
       {
         "allowCustomValue": false,
-        "current": {
-          "text": "redacted",
-          "value": "redacted"
-        },
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "1B4nxySMk"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(netgear_plus_switch_info{job=\"$job\", instance=\"$instance\"},ip)",
         "description": "",
@@ -869,6 +1274,31 @@
         "regex": "",
         "regexApplyTo": "value",
         "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {},
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "definition": "label_values(netgear_plus_port_info{job=\"$job\", instance=\"$instance\"},port)",
+        "description": "",
+        "hide": 2,
+        "includeAll": true,
+        "label": "switchports",
+        "name": "switchports",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(netgear_plus_port_info{job=\"$job\", instance=\"$instance\"},port)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "regexApplyTo": "value",
+        "sort": 3,
+        "type": "query"
       }
     ]
   },
@@ -880,6 +1310,6 @@
   "timezone": "browser",
   "title": "Netgear Plus Exporter Full",
   "uid": "v3ipp5h7k-20260824-1",
-  "version": 9,
+  "version": 26,
   "weekStart": ""
 }
