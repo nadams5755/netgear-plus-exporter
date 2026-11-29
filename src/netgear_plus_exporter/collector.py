@@ -38,6 +38,8 @@ def build_metric_families(
     up: bool,
     probe_duration_seconds: float,
     model: str = "",
+    poe_max_power_watts: float | None = None,
+    poe_max_port_power_watts: float | None = None,
 ) -> list[Metric]:
     """Build the list of metric families for a single /probe response."""
     up_family = GaugeMetricFamily(
@@ -57,7 +59,30 @@ def build_metric_families(
     if not up:
         return families
 
-    families.append(_switch_info_family(switch_data, target, model))
+    families.append(
+        _switch_info_family(
+            switch_data, target, model, poe_max_power_watts, poe_max_port_power_watts
+        )
+    )
+
+    # Model-level PoE limits come from py-netgear-plus model definitions, not
+    # the switch itself; omitted entirely for non-PoE (or unspecified) models.
+    if poe_max_power_watts is not None:
+        budget = GaugeMetricFamily(
+            "netgear_plus_poe_power_budget_watts",
+            "Total PoE power budget across all ports for this switch model, in watts.",
+            labels=["target"],
+        )
+        budget.add_metric([target], float(poe_max_power_watts))
+        families.append(budget)
+    if poe_max_port_power_watts is not None:
+        port_max = GaugeMetricFamily(
+            "netgear_plus_poe_port_max_power_watts",
+            "Maximum PoE power a single port can supply for this switch model, in watts.",
+            labels=["target"],
+        )
+        port_max.add_metric([target], float(poe_max_port_power_watts))
+        families.append(port_max)
 
     rx_bytes = CounterMetricFamily(
         "netgear_plus_port_receive_bytes",
@@ -172,11 +197,31 @@ def build_metric_families(
     return families
 
 
-def _switch_info_family(switch_data: dict[str, Any], target: str, model: str) -> Metric:
+def _format_watts(watts: float | None) -> str:
+    return "" if watts is None else f"{watts:g}"
+
+
+def _switch_info_family(
+    switch_data: dict[str, Any],
+    target: str,
+    model: str,
+    poe_max_power_watts: float | None,
+    poe_max_port_power_watts: float | None,
+) -> Metric:
     info = GaugeMetricFamily(
         "netgear_plus_switch_info",
         "Switch identity metadata; value is always 1.",
-        labels=["target", "name", "serial_number", "bootloader", "firmware", "ip", "model"],
+        labels=[
+            "target",
+            "name",
+            "serial_number",
+            "bootloader",
+            "firmware",
+            "ip",
+            "model",
+            "poe_max_power",
+            "poe_max_port_power",
+        ],
     )
     info.add_metric(
         [
@@ -187,6 +232,8 @@ def _switch_info_family(switch_data: dict[str, Any], target: str, model: str) ->
             str(switch_data.get("switch_firmware") or ""),
             str(switch_data.get("switch_ip") or ""),
             model,
+            _format_watts(poe_max_power_watts),
+            _format_watts(poe_max_port_power_watts),
         ],
         1.0,
     )

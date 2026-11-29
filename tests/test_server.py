@@ -12,6 +12,8 @@ from netgear_plus_exporter.server import create_server
 
 class _FakeSwitchModel:
     MODEL_NAME = "GS308EPP"
+    POE_MAX_POWER_ALL_PORTS = 123
+    POE_MAX_POWER_SINGLE_PORT = 30
 
 
 class FakeConnector:
@@ -98,6 +100,8 @@ def test_probe_success_returns_metrics(make_server):
     status, body = _get(server, "/probe?target=t1")
     assert status == 200
     assert 'netgear_plus_up{target="t1"} 1.0' in body
+    assert 'netgear_plus_poe_power_budget_watts{target="t1"} 123.0' in body
+    assert 'netgear_plus_poe_port_max_power_watts{target="t1"} 30.0' in body
 
 
 def test_probe_success_logs_out_after_collecting(make_server):

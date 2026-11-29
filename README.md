@@ -184,7 +184,7 @@ scrape's `target` param); per-port metrics also carry a `port` label.
 | --- | --- | --- |
 | `netgear_plus_up` | gauge | 1 if the probe succeeded |
 | `netgear_plus_probe_duration_seconds` | gauge | wall-clock time of the probe |
-| `netgear_plus_switch_info` | gauge | labels: name, serial_number, bootloader, firmware, ip, model |
+| `netgear_plus_switch_info` | gauge | labels: name, serial_number, bootloader, firmware, ip, model, poe_max_power, poe_max_port_power (watts; empty for non-PoE models) |
 | `netgear_plus_port_link_up` | gauge | |
 | `netgear_plus_port_link_speed_mbps` | gauge | negotiated speed, 0 if down/unknown |
 | `netgear_plus_port_info` | gauge | labels: description; only emitted for ports with a description configured on the switch |
@@ -193,6 +193,8 @@ scrape's `target` param); per-port metrics also carry a `port` label.
 | `netgear_plus_port_crc_errors_total` | counter | |
 | `netgear_plus_port_poe_status` | gauge | PoE-capable models only |
 | `netgear_plus_port_poe_power_watts` | gauge | PoE-capable models only |
+| `netgear_plus_poe_power_budget_watts` | gauge | Total PoE budget for the model; PoE-capable models only |
+| `netgear_plus_poe_port_max_power_watts` | gauge | Per-port PoE limit for the model; only when py-netgear-plus defines it |
 
 **Precision note:** py-netgear-plus's public API reports traffic in megabytes (rounded to 0.01
 MB), not raw bytes, so the byte counters above carry roughly +/-10KB of quantization noise --

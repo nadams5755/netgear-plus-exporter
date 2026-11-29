@@ -99,12 +99,19 @@ class _RequestHandler(http.server.BaseHTTPRequestHandler):
 
         start = time.perf_counter()
         model = ""
+        poe_max_power = None
+        poe_max_port_power = None
         try:
             with self.server.pool.acquire(target, module_config) as connector:
                 connector.get_login_cookie()
                 try:
                     switch_data = connector.get_switch_infos()
-                    model = connector.switch_model.MODEL_NAME
+                    switch_model = connector.switch_model
+                    model = switch_model.MODEL_NAME
+                    poe_max_power = getattr(switch_model, "POE_MAX_POWER_ALL_PORTS", None)
+                    poe_max_port_power = getattr(
+                        switch_model, "POE_MAX_POWER_SINGLE_PORT", None
+                    )
                 finally:
                     # Log back out once this probe's collection is done,
                     # rather than leaving the session open between scrapes:
@@ -133,7 +140,13 @@ class _RequestHandler(http.server.BaseHTTPRequestHandler):
         duration = time.perf_counter() - start
         PROBES_TOTAL.labels(result="success" if up else "error").inc()
         families = build_metric_families(
-            switch_data, target=target, up=up, probe_duration_seconds=duration, model=model
+            switch_data,
+            target=target,
+            up=up,
+            probe_duration_seconds=duration,
+            model=model,
+            poe_max_power_watts=poe_max_power,
+            poe_max_port_power_watts=poe_max_port_power,
         )
         self._respond(200, _render_probe_metrics(families), content_type=CONTENT_TYPE_LATEST)
 
