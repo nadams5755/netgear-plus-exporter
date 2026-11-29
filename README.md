@@ -2,8 +2,8 @@
 
 A Prometheus exporter for NETGEAR "Plus" series smart-managed switches (GS3xx/GS1xx/JGS/MS/XS
 models with a local web UI but no SNMP or CLI). It uses
-[`py-netgear-plus`](https://github.com/foxey/py-netgear-plus) to log in to each switch's web UI
-and scrape port traffic, link status, CRC errors, and PoE stats.
+[`py-netgear-plus`](https://github.com/nadams5755/py-netgear-plus) (forked from [`py-netgear-plus`](https://github.com/foxey/py-netgear-plus)) 
+to log in to each switch's web UI and scrape port traffic, link status, CRC errors, and PoE stats.
 
 The exporter follows the same **multi-target `/probe` pattern** as `snmp_exporter` and
 `blackbox_exporter`, including how configuration is split between the two files:
